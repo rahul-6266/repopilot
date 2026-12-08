@@ -66,6 +66,26 @@ class TestAuditor(unittest.TestCase):
             self.assertTrue(any("pull_request_target" in m for m in messages))
             self.assertTrue(any("not pinned" in m for m in messages))
 
+    def test_detects_bsd_and_mpl_license_variants(self) -> None:
+        bsd_base = (
+            "Redistribution and use in source and binary forms, with or without "
+            "modification, are permitted provided that the following conditions are met.\n"
+        )
+        samples = {
+            "BSD-2-Clause": bsd_base,
+            "BSD-3-Clause": bsd_base
+            + "Neither the name of the copyright holder nor the names of its "
+            "contributors may be used to endorse or promote products.\n",
+            "MPL-2.0": "Mozilla Public License Version 2.0\n",
+        }
+        for expected, license_text in samples.items():
+            with self.subTest(expected=expected):
+                with tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    (root / "LICENSE").write_text(license_text, encoding="utf-8")
+                    report = run_audit(scan_repository(root))
+                    self.assertEqual(report.detected_license, expected)
+
 
 if __name__ == "__main__":
     unittest.main()

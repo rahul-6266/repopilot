@@ -48,7 +48,7 @@ python -m unittest discover -s tests -v
 
 - `.gitignore` matching uses lightweight `fnmatch` patterns and does not implement full Git negation (`!`) or nested `.gitignore` rules.
 - Secret pattern scanning uses deterministic regexes on text files up to 256 KiB; it is a hygiene check, not a replacement for dedicated secret-history scanners like `gitleaks`.
-- License detection identifies common OSI licenses (MIT, Apache-2.0, GPL-3.0, BSD) by text heuristics.
+- License detection identifies common OSI licenses (MIT, Apache-2.0, GPL-3.0, BSD-2-Clause, BSD-3-Clause, MPL-2.0) by text heuristics.
 
 ## License
 

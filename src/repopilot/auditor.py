@@ -75,8 +75,13 @@ def detect_license(snapshot: RepoSnapshot) -> str:
         return "Apache-2.0"
     if "gnu general public license" in text and "version 3" in text:
         return "GPL-3.0"
+    if "mozilla public license" in text and "version 2.0" in text:
+        return "MPL-2.0"
     if "redistribution and use in source and binary forms" in text:
-        return "BSD"
+        # BSD-3-Clause adds the non-endorsement ("neither the name") clause.
+        if "neither the name" in text:
+            return "BSD-3-Clause"
+        return "BSD-2-Clause"
     return "Present (Unidentified)"
 
 
